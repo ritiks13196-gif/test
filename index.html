@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Tracker | Rapid Crisis Response</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background: #0f172a; color: white; font-family: 'Inter', sans-serif; margin: 0; padding: 20px; }
+        .dashboard { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 320px 1fr; gap: 20px; }
+        .card { background: #1e293b; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); padding: 25px; }
+        .alert-item { padding: 15px; border-radius: 12px; background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; margin-bottom: 15px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { border-color: #ef4444; } 50% { border-color: transparent; } 100% { border-color: #ef4444; } }
+        .log-feed { height: 500px; overflow-y: auto; padding-right: 10px; }
+        .log-entry { font-size: 0.85rem; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; }
+        .severity-high { color: #ef4444; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="sidebar">
+            <div class="card">
+                <h2 style="margin-top:0; font-size:1.2rem;">Crisis Overview</h2>
+                <div class="alert-item">
+                    <div style="font-weight:700;">ACTIVE INCIDENT</div>
+                    <div style="font-size:0.8rem; opacity:0.8;">Flash flood reported in North District.</div>
+                </div>
+                <div style="margin-top:20px;">
+                    <div style="font-size:0.75rem; opacity:0.5;">RESOURCES DEPLOYED</div>
+                    <div style="font-size:1.5rem; font-weight:700;">84%</div>
+                </div>
+            </div>
+        </div>
+        <div class="main">
+            <div class="card">
+                <h2 style="margin-top:0; font-size:1.2rem;">Incident Logs</h2>
+                <div class="log-feed" id="feed">
+                    <!-- Logs -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const feed = document.getElementById('feed');
+        function addLog() {
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            const time = new Date().toLocaleTimeString();
+            const isCritical = Math.random() > 0.8;
+            entry.innerHTML = `
+                <span>${isCritical ? '<span class="severity-high">[CRITICAL]</span> ' : ''}Dispatch unit reported at site.</span>
+                <span style="opacity:0.5;">${time}</span>
+            `;
+            feed.prepend(entry);
+            if(feed.children.length > 15) feed.lastChild.remove();
+        }
+        setInterval(addLog, 2000);
+    </script>
+</body>
+</html>
